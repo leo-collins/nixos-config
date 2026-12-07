@@ -6,7 +6,7 @@
 # https://nix-community.github.io/nixvim/plugins/dap-python/index.html
 
 {
-  programs.nixvim = {
+  programs.nixvim = { pkgs, ... }: {
     plugins = {
       dap.enable = true;
       dap-ui.enable = true;
@@ -15,6 +15,12 @@
       # built-in REPL and the dap-ui REPL pane.
       dap-python = {
         enable = true;
+        # Use gitbub mirror while codeberg fetches return HTTP 504
+        package = pkgs.vimPlugins.nvim-dap-python.overrideAttrs (old: {
+          src = old.src.overrideAttrs (_: {
+            url = "https://github.com/mfussenegger/nvim-dap-python.git";
+          });
+        });
         settings.console = "internalConsole";
       };
     };
