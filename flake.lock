@@ -152,22 +152,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-codex": {
-      "locked": {
-        "lastModified": 1794223660,
-        "narHash": "sha256-U169jRCj9LFKuFl1fOy+gbRMFgHzAB7NmgJ0K1pWEQw=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "54020e34612d3905b97ec1ed45953e21d0b4411a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "54020e34612d3905b97ec1ed45953e21d0b4411a",
-        "type": "github"
-      }
-    },
     "nixpkgs-stable": {
       "locked": {
         "lastModified": 1782847189,
@@ -282,7 +266,6 @@
         "niri": "niri",
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-codex": "nixpkgs-codex",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
