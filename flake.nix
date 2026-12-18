@@ -100,6 +100,13 @@
           ./hosts/little-pigeon
         ];
       };
+      nixosConfigurations.little-pigeon-lab = mkHost {
+        system = "x86_64-linux";
+        modules = [
+          ./hosts/little-pigeon
+          ./hosts/little-pigeon/router-lab.nix
+        ];
+      };
       homeConfigurations."lac224@IC-X149F9H0WT" = mkHome {
         system = "aarch64-darwin";
         modules = [
