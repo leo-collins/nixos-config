@@ -26,7 +26,7 @@
         ConfigureWithoutCarrier = true;
         IPv6AcceptRA = false;
       };
-      linkConfig.RequiredForOnline = "no";
+      linkConfig.RequiredForOnline = "no-carrier";
     };
   };
 
