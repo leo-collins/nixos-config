@@ -17,6 +17,24 @@
     ./programs/cli/beszel-macos.nix
   ];
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      tmuxp = prev.tmuxp.override {
+        python3Packages = prev.python3Packages // {
+          # NixOS/nixpkgs#603184 works around Darwin socket path differences.
+          libtmux = prev.python3Packages.libtmux.overridePythonAttrs (old: {
+            disabledTests = (old.disabledTests or [ ]) ++ [
+              "test_long_symlinked_tmpdir_is_measured_after_resolving"
+              "test_server_context_manager_spares_the_default_socket"
+              "test_server_sessions_missing_socket_returns_empty"
+              "test_unusable_tmux_tmpdir_falls_back_to_tmp"
+            ];
+          });
+        };
+      };
+    })
+  ];
+
   programs.zsh.initContent = ''
     eval "$(/opt/homebrew/bin/brew shellenv zsh)"
   '';
