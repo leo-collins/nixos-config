@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ./networking.nix
     ./system.nix
+    ./secrets.nix
     ./niri.nix  # little-pigeon-specific niri config (monitor, etc.)
 
     ../common/global
