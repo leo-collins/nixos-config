@@ -11,7 +11,12 @@
       LinkLocalAddressing = "no";
       IPv6AcceptRA = false;
     };
-    linkConfig.RequiredForOnline = "no";
+    linkConfig = {
+      RequiredForOnline = "no";
+      # Allow 1500 bytes plus 8 bytes for PPPoE.
+      # Vodafone support baby jumbo frames.
+      MTUBytes = 1508;
+    };
   };
 
   sops.secrets.vodafone_options = {
@@ -30,8 +35,8 @@
       noipdefault
       defaultroute
       hide-password
-      mtu 1492
-      mru 1492
+      mtu 1500
+      mru 1500
       persist
       maxfail 0
       holdoff 10
@@ -45,7 +50,8 @@
     before = lib.mkForce [];
     after = [ "systemd-networkd.service" ];
     serviceConfig = {
-      ExecStartPre = "${pkgs.coreutils}/bin/test -e /sys/class/net/eno1";
+      # Wait for networkd to apply the larger MTU before PPPoE discovery.
+      ExecStartPre = "${pkgs.gnugrep}/bin/grep -qx 1508 /sys/class/net/eno1/mtu";
       TimeoutStartSec = "90s";
       RestartSec = lib.mkForce "10s";
     };
