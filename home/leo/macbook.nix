@@ -5,6 +5,7 @@
 {
   imports = [
     ./global
+    ./programs/desktop/zen-browser.nix
     ./programs/desktop/alacritty.nix
     ./programs/desktop/iina.nix
     ./programs/desktop/feishin.nix

@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, pkgs, ... }:
 
 {
   imports = [
@@ -13,7 +13,7 @@
     });
   in {
     enable = true;
-    setAsDefaultBrowser = true;
+    setAsDefaultBrowser = pkgs.stdenv.hostPlatform.isLinux;
 
     policies = {
       # Leave password management and prompts to Bitwarden.
@@ -38,6 +38,7 @@
         "signon.autofillForms.http" = false;
         "signon.generation.enabled" = false;
         "gfx.webrender.all" = true;
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         "media.ffmpeg.vaapi.enabled" = true;
         "widget.dmabuf.force-enabled" = true;
       };
