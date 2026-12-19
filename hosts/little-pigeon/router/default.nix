@@ -5,6 +5,7 @@
     ./lan.nix
     ./firewall.nix
     ./wan.nix
+    ./sqm.nix
     ./ipv6.nix
     ./temp.nix
   ];
