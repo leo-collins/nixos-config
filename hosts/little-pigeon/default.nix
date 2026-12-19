@@ -23,6 +23,8 @@
     ../common/optional/btop-intel.nix
     ../common/optional/syncthing.nix
     ../common/optional/beszel.nix
+
+    ./router
   ];
 
   environment.systemPackages = with pkgs; [

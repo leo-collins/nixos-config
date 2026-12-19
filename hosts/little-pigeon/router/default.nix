@@ -5,6 +5,7 @@
     ./lan.nix
     ./firewall.nix
     ./wan.nix
+    ./temp.nix
   ];
 
   networking.nameservers = [ "1.1.1.1" "9.9.9.9" ];

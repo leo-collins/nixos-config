@@ -100,28 +100,6 @@
           ./hosts/little-pigeon
         ];
       };
-      nixosConfigurations.little-pigeon-lab = mkHost {
-        system = "x86_64-linux";
-        modules = [
-          ./hosts/little-pigeon
-          ./hosts/little-pigeon/router/lab.nix
-        ];
-      };
-      nixosConfigurations.little-pigeon-wan = mkHost {
-        system = "x86_64-linux";
-        modules = [
-          ./hosts/little-pigeon
-          ./hosts/little-pigeon/router
-        ];
-      };
-      nixosConfigurations.little-pigeon-901 = mkHost {
-        system = "x86_64-linux";
-        modules = [
-          ./hosts/little-pigeon
-          ./hosts/little-pigeon/router
-          { router.vlanId = 901; }
-        ];
-      };
       homeConfigurations."lac224@IC-X149F9H0WT" = mkHome {
         system = "aarch64-darwin";
         modules = [
