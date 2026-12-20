@@ -43,7 +43,7 @@
         Token = "static:::1";
       };
 
-      # Advertise dnsmasq on the bridge's link-local address.
+      # Advertise Technitium on the bridge's link-local address.
       ipv6SendRAConfig = {
         EmitDNS = true;
         DNS = "_link_local";
