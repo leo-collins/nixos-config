@@ -7,6 +7,7 @@
     ./wan.nix
     ./sqm.nix
     ./ipv6.nix
+    ./technitium.nix
     ./temp.nix
   ];
 
