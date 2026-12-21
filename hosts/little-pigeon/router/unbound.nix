@@ -7,14 +7,26 @@
 
   # allow resolving tailscale devices by their short names (e.g. ping heron)
   # requires the magicDNS forwarding rule at the bottom
-  networking.search = [ "quail-godzilla.ts.net" ];
+  networking.resolvconf.extraConfig = ''
+    prepend_search="quail-godzilla.ts.net"
+  '';
 
   services.unbound = {
     enable = true;
     checkconf = true;  # validate config at build time
+    # allow `unbound-control` to inspect live stats
+    # e.g. `sudo unbound-control stats_noreset`
+    localControlSocketPath = "/run/unbound/unbound.ctl";
 
     settings = {
       server = {
+        prefetch = true;
+        prefetch-key = true;
+
+        serve-expired = true;
+        serve-expired-ttl = 86400;
+        serve-expired-client-timeout = 1800;
+
         interface = [
           "127.0.0.1"
           "192.168.50.1"
