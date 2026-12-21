@@ -37,7 +37,7 @@
     settings = {
       interface = "br-lan";
       bind-dynamic = true;
-      port = 0;  # DHCP only. Technitium serves DNS.
+      port = 0;  # DHCP only
       domain = "home.arpa";
 
       dhcp-range = "192.168.50.100,192.168.50.199,255.255.255.0,1h";
