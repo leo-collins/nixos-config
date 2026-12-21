@@ -33,16 +33,17 @@
   services.dnsmasq = {
     enable = true;
     resolveLocalQueries = false;
+
     settings = {
       interface = "br-lan";
       bind-dynamic = true;
-      no-resolv = true;
-      server = [ "1.1.1.1" "9.9.9.9" ];
+      port = 0;  # DHCP only
       domain = "home.arpa";
-      local = "/home.arpa/";
-      host-record = "router.home.arpa,192.168.50.1";
+
       dhcp-range = "192.168.50.100,192.168.50.199,255.255.255.0,1h";
+
       dhcp-option = [ "3,192.168.50.1" "6,192.168.50.1" ];
+
       dhcp-host = [
         "1c:61:b4:33:d8:c1,archer-c64,192.168.50.2"
       ];
