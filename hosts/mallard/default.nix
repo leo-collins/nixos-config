@@ -11,6 +11,7 @@
     ../common/global
     ../common/users/leo
 
+    ../common/optional/zram.nix
     ../common/optional/ssh.nix
     ../common/optional/tailscale.nix
     # ../common/optional/audio.nix
