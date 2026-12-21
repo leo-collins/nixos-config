@@ -25,7 +25,13 @@
 
         serve-expired = true;
         serve-expired-ttl = 86400;
-        serve-expired-client-timeout = 1800;
+        serve-expired-client-timeout = 500;
+
+        msg-cache-size = "32m";
+        rrset-cache-size = "64m";
+
+        num-threads = 2;
+        extended-statistics = true;
 
         interface = [
           "127.0.0.1"
