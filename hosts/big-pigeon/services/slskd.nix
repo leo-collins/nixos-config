@@ -7,6 +7,7 @@ in
   sops.secrets = {
     slskd_slsk_username = {};
     slskd_slsk_password = {};
+    slskd_api_key = {};
   };
 
   sops.templates."slskd.env" = {
@@ -17,6 +18,7 @@ in
     content = ''
       SLSKD_SLSK_USERNAME=${config.sops.placeholder.slskd_slsk_username}
       SLSKD_SLSK_PASSWORD=${config.sops.placeholder.slskd_slsk_password}
+      SLSKD_API_KEY=${config.sops.placeholder.slskd_api_key}
     '';
   };
 
