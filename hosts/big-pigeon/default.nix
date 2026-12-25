@@ -20,7 +20,7 @@
     ../common/optional/syncthing.nix
     
     # Services
-    ./services/crowdsec.nix
+    ./services/crowdsec.nix  # TODO: move this to router
     ./services/immich.nix
     ./services/frigate.nix
     ./services/navidrome.nix
@@ -33,6 +33,7 @@
     ./services/qbittorrent.nix
     ./services/actual.nix
     ./services/dawarich.nix
+    ./services/aurral.nix
 
     ./services/beszel.nix  # beszel hub
     ../common/optional/beszel.nix  # beszel agent
