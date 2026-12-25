@@ -31,6 +31,8 @@
         bandwidth_max = "100MB/s";
         bandwidth_perc = 100;
         cache_limit = "1000M";
+        direct_unpack_threads = 4;
+        par2_threads = 0;
         host = "0.0.0.0";
         port = 8080;
         no_smart_dupes = 4;  # tag duplicate jobs
