@@ -19,6 +19,7 @@
     ./fd.nix
     ./ripgrep.nix
     ./csvlens.nix
+    ./ouch.nix
   ];
 
   home.packages = with pkgs; [
