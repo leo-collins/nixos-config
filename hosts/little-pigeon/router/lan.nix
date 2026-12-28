@@ -6,6 +6,7 @@ let
   unique = xs: lib.length xs == lib.length (lib.unique xs);
 in
 {
+  # Check that DHCP reservations as defined in lib/network.nix are valid
   assertions = [
     {
       assertion = unique (map (d: d.address) hosts)
@@ -18,6 +19,7 @@ in
       message = "Use trusted LAN reservations outside the gateway and DHCP pool.";
     }
   ];
+
   networking.networkmanager.enable = lib.mkForce false;
   networking.useDHCP = false;
   networking.useNetworkd = true;
