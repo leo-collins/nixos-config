@@ -1,21 +1,18 @@
-{ network, config, ... }:
+{ network, ... }:
 
-let
-  mediaGid = toString config.users.groups.media.gid;
-in
 {
   services.nfs = {
     server = {
       enable = true;
 
       exports = ''
-        /tank        192.168.1.0/24(ro,fsid=0,crossmnt,no_subtree_check) ${network.networks.trusted.subnet}(ro,fsid=0,crossmnt,no_subtree_check)
-        /tank/photos 192.168.1.0/24(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000) ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
-        /tank/games  192.168.1.0/24(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000) ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
-        /tank/misc-storage 192.168.1.0/24(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000) ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
-        /tank/music 192.168.1.0/24(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=${mediaGid}) ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
-        /tank/music-downloads 192.168.1.0/24(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=${mediaGid}) ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
-        /tank/videos 192.168.1.0/24(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000) ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+        /tank        ${network.networks.trusted.subnet}(ro,fsid=0,crossmnt,no_subtree_check)
+        /tank/photos ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+        /tank/games  ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+        /tank/misc-storage ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+        /tank/music ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+        /tank/music-downloads ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
+        /tank/videos ${network.networks.trusted.subnet}(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)
       '';
     };
   };
