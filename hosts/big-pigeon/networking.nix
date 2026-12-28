@@ -1,4 +1,4 @@
-{ ... }:
+{ network, ... }:
 
 {
   networking.hostName = "big-pigeon";
@@ -18,12 +18,8 @@
         autoconnect = true;
       };
 
-      ipv4 = {
-        method = "manual";
-        address1 = "192.168.1.21/24,192.168.1.1";
-        address2 = "192.168.50.21/24";
-        dns = "192.168.50.1";
-      };
+      bridge.mac-address = network.devices.big-pigeon.mac;
+      ipv4.method = "auto";
 
       ipv6.method = "auto";
     };
