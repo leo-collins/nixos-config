@@ -41,7 +41,7 @@
 
         interface = [
           "127.0.0.1"
-          "192.168.50.1"
+          network.networks.trusted.gateway
           "192.168.1.1"  # Temporary LAN
           "100.96.187.114"
           "::"
@@ -51,7 +51,7 @@
           "127.0.0.0/8 refuse"
           "::1/128 allow"
           "127.0.0.1/32 allow"
-          "192.168.50.0/24 allow"
+          "${network.networks.trusted.subnet} allow"
           "192.168.1.0/24 allow"  # Temporary LAN
           "fe80::/10 allow"
           "100.64.0.0/10 allow"
