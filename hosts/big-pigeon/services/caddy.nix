@@ -1,4 +1,4 @@
-{ config, ... }:
+{ network, config, ... }:
 
 {
   security.acme = {
@@ -22,7 +22,7 @@
 
     virtualHosts."ha.int.big-pigeon.com" = {
       useACMEHost = "int.big-pigeon.com";
-      extraConfig = "reverse_proxy 192.168.1.30:8123";
+      extraConfig = "reverse_proxy ${network.devices.home-assistant.fqdn}:8123";
     };
   };
 

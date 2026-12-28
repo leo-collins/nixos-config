@@ -1,11 +1,11 @@
-{ config, pkgs, ... }:
+{ network, config, pkgs, ... }:
 
 let
   frigateConfig = (pkgs.formats.yaml {}).generate "frigate.yml" {
     version = "0.18-0";
     mqtt = {
       enabled = true;
-      host = "192.168.1.30";
+      host = network.devices.home-assistant.fqdn;
       port = 1883;
       user = "{FRIGATE_MQTT_USER}";
       password = "{FRIGATE_MQTT_PASSWORD}";
@@ -34,14 +34,14 @@ let
     go2rtc = {
       streams = {
         tapo_c230 = [
-          "rtsp://{FRIGATE_TAPO_USER}:{FRIGATE_TAPO_PASSWORD}@192.168.1.145:554/stream1"
+          "rtsp://{FRIGATE_TAPO_USER}:{FRIGATE_TAPO_PASSWORD}@${network.devices.tapo-c230.fqdn}:554/stream1"
           "ffmpeg:tapo_c230#audio=aac"
         ];
         tapo_c230_sub = [
-          "rtsp://{FRIGATE_TAPO_USER}:{FRIGATE_TAPO_PASSWORD}@192.168.1.145:554/stream2"
+          "rtsp://{FRIGATE_TAPO_USER}:{FRIGATE_TAPO_PASSWORD}@${network.devices.tapo-c230.fqdn}:554/stream2"
         ];
       };
-      webrtc.candidates = [ "192.168.1.21:8555" ];
+      webrtc.candidates = [ "${network.devices.big-pigeon.address}:8555" ];
     };
 
     cameras.tapo_c230 = {
@@ -100,10 +100,10 @@ in
       ];
       ports = [
         "127.0.0.1:8971:8971"
-        "192.168.1.21:8555:8555/tcp"
-        "192.168.1.21:8555:8555/udp"
-        "192.168.1.21:8971:8971/tcp"  # Home assistant integration
-        "192.168.1.21:8554:8554/tcp"  # live video
+        "${network.devices.big-pigeon.address}:8555:8555/tcp"
+        "${network.devices.big-pigeon.address}:8555:8555/udp"
+        "${network.devices.big-pigeon.address}:8971:8971/tcp"  # Home assistant integration
+        "${network.devices.big-pigeon.address}:8554:8554/tcp"  # live video
       ];
       extraOptions = [
         "--shm-size=512m"
