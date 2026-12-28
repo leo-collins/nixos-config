@@ -1,5 +1,10 @@
-{ lib, ... }:
+{ network, lib, ... }:
 
+let
+  lan = network.networks.trusted;
+  hosts = lib.attrValues network.reservations;
+  unique = xs: lib.length xs == lib.length (lib.unique xs);
+in
 {
   networking.networkmanager.enable = lib.mkForce false;
   networking.useDHCP = false;
@@ -21,7 +26,7 @@
 
     networks."10-lan" = {
       matchConfig.Name = "br-lan";
-      address = [ "192.168.50.1/24" ];
+      address = [ "${lan.gateway}/24" ];
       networkConfig = {
         ConfigureWithoutCarrier = true;
         IPv6AcceptRA = false;
@@ -38,15 +43,13 @@
       interface = "br-lan";
       bind-dynamic = true;
       port = 0;  # DHCP only
-      domain = "home.arpa";
+      domain = network.domain;
 
-      dhcp-range = "192.168.50.100,192.168.50.199,255.255.255.0,1h";
-
-      dhcp-option = [ "3,192.168.50.1" "6,192.168.50.1" ];
-
-      dhcp-host = [
-        "1c:61:b4:33:d8:c1,archer-c64,192.168.50.2"
+      dhcp-range = [
+        "${lan.dhcp.start},${lan.dhcp.end},255.255.255.0,${lan.dhcp.leaseTime}"
       ];
+      dhcp-option = [ "3,${lan.gateway}" "6,${lan.gateway}" ];
+      dhcp-host = map (d: "${d.mac},${d.name},${d.address}") hosts;
     };
   };
 }
