@@ -8,5 +8,7 @@
       "/dev/dri/renderD128"
     ];
   };
+
+  users.users.plex.extraGroups = [ "media" ];
 }
 

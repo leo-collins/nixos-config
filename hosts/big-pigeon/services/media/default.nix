@@ -3,7 +3,6 @@
 {
   imports = [
     ./group.nix
-    ./plex.nix
     ./jellyfin.nix
     ./sonarr.nix
     ./radarr.nix
@@ -14,7 +13,6 @@
 
   # radarr/sonarr/sab/slskd users are all members of the shared media group.
   users.users.leo.extraGroups = [ "media" ];
-  users.users.plex.extraGroups = [ "media" ];
 
   # New directories under the Soulseek download tree inherit `media`.
   # File creation remains governed by slskd's 0002 service umask.
