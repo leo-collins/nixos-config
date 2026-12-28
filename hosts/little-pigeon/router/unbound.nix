@@ -1,4 +1,4 @@
-{ ... }:
+{ network, ... }:
 
 {
   services.resolved.enable = false;
@@ -19,7 +19,13 @@
     localControlSocketPath = "/run/unbound/unbound.ctl";
 
     settings = {
-      server = {
+      server = let
+        hosts = builtins.attrValues network.reservations;
+      in {
+        local-zone = [ ''"${network.domain}." static'' ];
+        local-data = map (d: ''"${d.fqdn}. 300 IN A ${d.address}"'') hosts;
+        local-data-ptr = map (d: ''"${d.address} ${d.fqdn}."'') hosts;
+
         prefetch = true;
         prefetch-key = true;
 
