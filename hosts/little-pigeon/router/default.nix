@@ -8,7 +8,6 @@
     ./sqm.nix
     ./ipv6.nix
     ./unbound.nix
-    ./temp.nix
   ];
 
   networking.nat.externalInterface = "ppp0";
