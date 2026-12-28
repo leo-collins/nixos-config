@@ -49,7 +49,10 @@
     let
       mkHost = { system, modules }: nixpkgs.lib.nixosSystem {
         inherit system modules;
-        specialArgs = { inherit inputs; };
+        specialArgs = {
+          inherit inputs;
+          network = import ./lib/network.nix { lib = nixpkgs.lib; };
+        };
       };
 
       mkHome = { system, modules }:
