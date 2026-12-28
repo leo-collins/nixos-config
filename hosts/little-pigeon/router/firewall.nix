@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ network, lib, ... }:
 
 {
   services.openssh.openFirewall = lib.mkForce false;
@@ -9,7 +9,7 @@
   networking.nat = {
     enable = true;
     # NixOS also generates the matching outbound forwarding rule.
-    internalIPs = [ "192.168.50.0/24" ];
+    internalIPs = [ network.networks.trusted.subnet ];
   };
 
   networking.firewall = {

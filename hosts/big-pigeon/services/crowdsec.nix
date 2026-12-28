@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ network, config, lib, ... }:
 
 {
   # apply json journal logging to all caddy virtualHosts
@@ -67,7 +67,7 @@
       "$cscli" allowlists create nixos-local-networks \
         --description "LAN and Tailscale networks managed by NixOS"
       "$cscli" allowlists add nixos-local-networks \
-        192.168.1.0/24 \
+        ${network.networks.trusted.subnet} \
         100.64.0.0/10 \
         fd7a:115c:a1e0::/48
     '';

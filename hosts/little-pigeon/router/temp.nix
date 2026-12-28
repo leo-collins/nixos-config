@@ -1,4 +1,4 @@
-{ ... }:
+{ network, ... }:
 
 # temporary subnet
 
@@ -14,10 +14,10 @@
   networking.firewall.extraForwardRules = ''
     iifname "br-lan" oifname "br-lan" \
       ip saddr 192.168.1.0/24 \
-      ip daddr 192.168.50.0/24 accept
+      ip daddr ${network.networks.trusted.subnet} accept
 
     iifname "br-lan" oifname "br-lan" \
-      ip saddr 192.168.50.0/24 \
+      ip saddr ${network.networks.trusted.subnet} \
       ip daddr 192.168.1.0/24 accept
   '';
 }
