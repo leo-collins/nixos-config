@@ -20,7 +20,6 @@
     ../common/optional/syncthing.nix
     
     # Services
-    ./services/crowdsec.nix  # TODO: move this to router
     ./services/immich.nix
     ./services/frigate.nix
     ./services/navidrome.nix
