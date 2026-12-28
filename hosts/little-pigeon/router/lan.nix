@@ -6,6 +6,18 @@ let
   unique = xs: lib.length xs == lib.length (lib.unique xs);
 in
 {
+  assertions = [
+    {
+      assertion = unique (map (d: d.address) hosts)
+        && unique (map (d: lib.toLower d.mac) hosts);
+      message = "DHCP reservations must have unique addresses and MACs.";
+    }
+    {
+      assertion = lib.all (d: d.network == "trusted" && lib.isInt d.id
+        && d.id >= 2 && d.id <= 254 && (d.id < 100 || d.id > 199)) hosts;
+      message = "Use trusted LAN reservations outside the gateway and DHCP pool.";
+    }
+  ];
   networking.networkmanager.enable = lib.mkForce false;
   networking.useDHCP = false;
   networking.useNetworkd = true;
