@@ -1,7 +1,7 @@
-{ ... }:
+{ network, ... }:
 
 let
-  bigPigeon = "192.168.1.21";
+  bigPigeon = network.devices.big-pigeon.address;
   nfsOptions = [
     "nfsvers=4.2"
     "rw"
