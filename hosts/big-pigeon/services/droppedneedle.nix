@@ -6,8 +6,6 @@ let
   state = "/var/lib/droppedneedle";
 in
 {
-  # On first login select /data/music, then add https://slskd.int.big-pigeon.com
-  # in Settings > Sources with the slskd_api_key secret. These live in the DB.
   virtualisation.oci-containers.containers.droppedneedle = {
     image = "droppedneedle/droppedneedle:latest";
     ports = [ "127.0.0.1:8688:8688" ];
@@ -23,7 +21,6 @@ in
       "${state}/cache:/app/cache"
       "${state}/plugins:/app/plugins"
       "${state}/imports:/app/imports"
-      # Allow copy-based imports without exposing the rest of /tank.
       "${library}:/data/music"
       "${completed}:/data/slskd/complete"
     ];
@@ -43,5 +40,10 @@ in
         "${pkgs.coreutils}/bin/test -d ${completed}"
       ];
     };
+  };
+
+  services.caddy.virtualHosts."music-requests.int.big-pigeon.com" = {
+    useACMEHost = "int.big-pigeon.com";
+    extraConfig = "reverse_proxy 127.0.0.1:8688";
   };
 }
