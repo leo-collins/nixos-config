@@ -63,7 +63,7 @@
       # Hagezi multi normal blocklist
       rpz = [{
         name = "hagezi.multi.";
-        url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/multi.txt";
+        url = "https://hagezi-mirror.dnsbunker.org/rpz/multi.txt";
         zonefile = "/var/lib/unbound/hagezi.rpz";
       }];
 
